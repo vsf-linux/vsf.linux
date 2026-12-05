@@ -11,13 +11,15 @@ jobs:
       fail-fast: false
       matrix:
         target: [ aic8800 ] #[ aic8800, aic8800.meui, stm32h743.sdlpal ]
-        cc: ['11.3.Rel1', '10.3-2021.10', '9-2019-q4', '8-2019-q3']
-        os: [ubuntu-latest]
+        cc: ['latest', '15.3.Rel2', '11.3.Rel1', '10.3-2021.10', '9-2019-q4', '8-2019-q3']
+        # pinned: ubuntu-latest moved to ubuntu-26.04 in 2026-11, the oldest releases
+        # in this matrix are not guaranteed to run on it
+        os: [ubuntu-24.04]
 
-    runs-on: ubuntu-latest
+    runs-on: ${{matrix.os}}
 
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
       with:
         submodules: true # without recursive
 
@@ -25,7 +27,7 @@ jobs:
       run: git -C vsf submodule update --init
 
     - name: arm-none-eabi-gcc
-      uses: carlosperate/arm-none-eabi-gcc-action@v1.12.3
+      uses: carlosperate/arm-none-eabi-gcc-action@v1.14.1
       with:
         release: ${{matrix.cc}}
     - name: install depends

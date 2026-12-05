@@ -7,10 +7,11 @@ on:
 
 jobs:
   cmake-webassembly-build:
-    runs-on: ubuntu-latest
+    # pinned: ubuntu-latest moved to ubuntu-26.04 in 2026-11
+    runs-on: ubuntu-24.04
 
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
       with:
         submodules: true # without recursive
 

@@ -22,7 +22,8 @@ jobs:
             - os: windows-2022
               vs-version: '[17.0, 18)'
             - os: windows-2025
-              vs-version: '[18.0, 19)'
+              # VS 2027 is an in-place upgrade of VS 2026 and may report 19.x
+              vs-version: '[17.0, 20)'
 
     steps:
     - name: Add MSBuild to PATH
@@ -31,7 +32,7 @@ jobs:
         vs-version: ${{ matrix.vs-version }}
 
     - name: Checkout With Submodule
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
       with:
         persist-credentials: true
         submodules: true # without recursive
