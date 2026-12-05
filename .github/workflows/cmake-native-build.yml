@@ -10,12 +10,16 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        cc: [gcc, clang]
+        # gcc/clang are the image defaults; the explicit versions are preinstalled on
+        # the ubuntu-26.04 image (GNU C++ 13.4 / 14.3 / 15.2, Clang 20.1.8 / 21.1.8 / 22.1.2)
+        cc: [gcc, clang, gcc-13, gcc-14, gcc-15, clang-20, clang-21, clang-22]
 
-    runs-on: ubuntu-latest
+    # pinned: ubuntu-latest moved to ubuntu-26.04 in 2026-11, the explicit compiler
+    # versions above require that image
+    runs-on: ubuntu-26.04
 
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
       with:
         submodules: true # without recursive
 
